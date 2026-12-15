@@ -32,7 +32,8 @@ public final class ProvisioningControllerTest extends AbstractControllerTest {
 
     @Test
     public void create() throws Exception {
-        this.mockMvc.perform(put("/v2/service_instances/0").content(payload()).contentType(MediaType.APPLICATION_JSON).header(API_VERSION, "2.3"))
+        this.mockMvc.perform(put("/v2/service_instances/0").content(payload()).contentType(MediaType.APPLICATION_JSON)
+                .header(API_VERSION, "2.3"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").exists());
     }
@@ -40,7 +41,8 @@ public final class ProvisioningControllerTest extends AbstractControllerTest {
     @Test
     public void testDelete() throws Exception {
         this.mockMvc.perform(delete("/v2/service_instances/0")
-                .param("service_id", "test-service-id").param("plan_id", "38400000-8cf0-11bd-b23e-10b96e4ef00d").header(API_VERSION, "2.3"))
+                .param("service_id", "test-service-id").param("plan_id", "38400000-8cf0-11bd-b23e-10b96e4ef00d")
+                .header(API_VERSION, "2.3"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").exists());
     }
